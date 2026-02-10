@@ -1,0 +1,83 @@
+{
+  "69867d9349fd645de8131842045a893cb85e536265280e746b196941314daa28": {
+    "deviceId": "69867d9349fd645de8131842045a893cb85e536265280e746b196941314daa28",
+    "publicKey": "ivPij3cTTULGbb0_89T6E73X17j7kTMls2rfnLznAUQ",
+    "platform": "linux",
+    "clientId": "cli",
+    "clientMode": "cli",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "c94f9999fa5244a6821ca030ab932adc",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1770631583133,
+        "lastUsedAtMs": 1770631808837,
+        "revokedAtMs": 1770714209287
+      }
+    },
+    "createdAtMs": 1770631583132,
+    "approvedAtMs": 1770631583132
+  },
+  "5589b0591bcbfde645c98bb744df0b92e5d2389bede7c27e93df434a7201aaec": {
+    "deviceId": "5589b0591bcbfde645c98bb744df0b92e5d2389bede7c27e93df434a7201aaec",
+    "publicKey": "UJW7sbNxIvvDYq3PNSnukeCKmSNNT2SxIqT9e3quVEM",
+    "displayName": "Hammer_Construction",
+    "platform": "android",
+    "clientId": "openclaw-android",
+    "clientMode": "node",
+    "role": "node",
+    "roles": [
+      "node"
+    ],
+    "tokens": {
+      "node": {
+        "token": "a5931a4e02c9479b90757b6871a84ab4",
+        "role": "node",
+        "scopes": [],
+        "createdAtMs": 1770677451260,
+        "lastUsedAtMs": 1770714192085,
+        "revokedAtMs": 1770714212897
+      }
+    },
+    "createdAtMs": 1770677451260,
+    "approvedAtMs": 1770677451260,
+    "remoteIp": "100.122.91.45"
+  },
+  "ee6d6fa1e4d95b763038cf02f59c0af8e2ccd6142568d82b08c95de5df979522": {
+    "deviceId": "ee6d6fa1e4d95b763038cf02f59c0af8e2ccd6142568d82b08c95de5df979522",
+    "publicKey": "aaUc06Pl9GUNkVt3JAqAQCjYcCX0GZvQmRtzgQ2OZns",
+    "displayName": "Hammer_Construction",
+    "platform": "android",
+    "clientId": "openclaw-android",
+    "clientMode": "node",
+    "role": "node",
+    "roles": [
+      "node"
+    ],
+    "remoteIp": "100.122.91.45",
+    "tokens": {
+      "node": {
+        "token": "3fd4b0e164864e9486a1fc4deb8979a3",
+        "role": "node",
+        "scopes": [],
+        "createdAtMs": 1770714705053,
+        "lastUsedAtMs": 1770717728208
+      }
+    },
+    "createdAtMs": 1770714705053,
+    "approvedAtMs": 1770714705053
+  }
+}

@@ -1,0 +1,42 @@
+version: "3.8"
+services:
+  # Tailscale Sidecar - provides encrypted tunnel
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: openclaw-vpn
+    hostname: openclaw-gateway-01
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_EXTRA_ARGS=--accept-dns=false
+    volumes:
+      - ./tailscale:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    restart: unless-stopped
+
+  # OpenClaw Gateway - routes through Tailscale
+  openclaw:
+    build: ./source
+    image: openclaw/openclaw:local
+    container_name: openclaw-core
+    network_mode: service:tailscale  # <-- Dark architecture
+    depends_on:
+      - tailscale
+    environment:
+      - NODE_ENV=production
+      - OPENCLAW_GATEWAY_PORT=18789
+      - OPENCLAW_GATEWAY_TOKEN=${GATEWAY_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+    volumes:
+      - ./config:/home/node/.openclaw
+      - ./workspace:/home/node/.openclaw/workspace
+      - ./memory:/home/node/.openclaw/memory
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18789/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

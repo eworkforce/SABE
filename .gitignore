@@ -1,0 +1,8 @@
+source/
+workspace/
+memory/
+logs/
+tailscale/
+.env
+public/
+config/openclaw.json

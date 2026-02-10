@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.6-3",
+    "lastTouchedAt": "2026-02-09T10:18:01.598Z"
+  },
+  "env": {
+    "OPENROUTER_API_KEY": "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"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "openrouter/moonshotai/kimi-k2.5"
+      },
+      "workspace": "/home/node/.openclaw/workspace",
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "gateway": {
+    "port": 18789,
+    "controlUi": {
+      "enabled": true,
+      "allowedOrigins": [
+        "*"
+      ],
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "token": "a9f59573f5e46c53a319ca744e7e43acc2bfe8363e172988dfdc62c6fc94cc80",
+      "allowTailscale": true
+    },
+    "tailscale": {
+      "mode": "off"
+    }
+  }
+}
