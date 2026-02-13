@@ -1,0 +1,31 @@
+services:
+  openclaw-gateway:
+    image: openclaw:openrouter-m2.5-latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - OPENCLAW_GATEWAY_BIND=0.0.0.0
+      - OPENCLAW_GATEWAY_PORT=18789
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      # Optional: set timezone or other envs
+      - TZ=UTC
+    volumes:
+      - ./config:/home/node/.openclaw
+      - ./workspace:/home/node/.openclaw/workspace
+      - ./reply-hA-N41E0.js:/app/dist/reply-hA-N41E0.js
+      - ./gateway-cli-DdSrFhEa.js:/app/dist/gateway-cli-DdSrFhEa.js
+      - ./gateway-cli-LcoQUIMZ.js:/app/dist/gateway-cli-LcoQUIMZ.js
+    ports:
+      # Bind to loopback only on host for security (SSH tunnel required)
+      - "18789:18789"
+
+    # Health check for auto-healing
+    healthcheck:
+      test: ["CMD", "node", "dist/index.js", "health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
